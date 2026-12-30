@@ -1,0 +1,10 @@
+/* Global simple styles for Veltrix Store */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: #ffffff;
+  color: #222222;
+}

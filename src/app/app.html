@@ -1,0 +1,69 @@
+<!-- Shared Navbar shown on all pages -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold brand-name" routerLink="/">VELTRIX STORE</a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            Home
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/products" routerLinkActive="active">Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/about" routerLinkActive="active">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contact" routerLinkActive="active">Contact Us</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Active page content loads here -->
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Shared Footer shown on all pages -->
+<footer class="site-footer py-4 border-top">
+  <div class="container text-center">
+    <h5 class="fw-bold text-black mb-2">Veltrix Store</h5>
+    <ul class="nav justify-content-center mb-2">
+      <li class="nav-item">
+        <a class="nav-link footer-link px-3" routerLink="/">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link footer-link px-3" routerLink="/products">Products</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link footer-link px-3" routerLink="/about">About Us</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link footer-link px-3" routerLink="/contact">Contact Us</a>
+      </li>
+    </ul>
+    <p class="text-muted small mb-0">&copy; 2026 Veltrix Store. All rights reserved.</p>
+  </div>
+</footer>

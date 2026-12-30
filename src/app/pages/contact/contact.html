@@ -1,0 +1,86 @@
+<section class="py-5 contact-section">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h1 class="fw-bold text-black">Contact Us</h1>
+      <p class="text-muted mb-0">Have a question? Send us a message below.</p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6">
+        @if (showSuccessMessage) {
+          <div class="alert alert-success" role="alert">
+            Thank you for contacting Veltrix Store! Your message has been sent successfully.
+          </div>
+        }
+
+        <div class="card p-4 contact-card">
+          <form #contactForm="ngForm" (ngSubmit)="submitContactForm(contactForm)" novalidate>
+            <!-- Name -->
+            <div class="mb-3">
+              <label for="name" class="form-label text-black">Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                class="form-control"
+                placeholder="Enter your name"
+                [(ngModel)]="contactName"
+                #name="ngModel"
+                required
+                minlength="2"
+                [class.is-invalid]="name.invalid && (name.touched || formSubmitted)"
+              />
+              @if (name.invalid && (name.touched || formSubmitted)) {
+                <div class="invalid-feedback">Please enter your name (at least 2 characters).</div>
+              }
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label text-black">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-control"
+                placeholder="Enter your email"
+                [(ngModel)]="contactEmail"
+                #email="ngModel"
+                required
+                email
+                [class.is-invalid]="email.invalid && (email.touched || formSubmitted)"
+              />
+              @if (email.invalid && (email.touched || formSubmitted)) {
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+              }
+            </div>
+
+            <!-- Message -->
+            <div class="mb-3">
+              <label for="message" class="form-label text-black">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                class="form-control"
+                placeholder="Write your message here"
+                [(ngModel)]="contactMessage"
+                #message="ngModel"
+                required
+                minlength="10"
+                [class.is-invalid]="message.invalid && (message.touched || formSubmitted)"
+              ></textarea>
+              @if (message.invalid && (message.touched || formSubmitted)) {
+                <div class="invalid-feedback">
+                  Please enter a message (at least 10 characters).
+                </div>
+              }
+            </div>
+
+            <button type="submit" class="btn btn-dark w-100">Submit</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
